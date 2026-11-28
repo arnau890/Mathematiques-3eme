@@ -36,17 +36,20 @@ main{min-width:0}.course-nav,.card{background:#fff;border:1px solid var(--line);
 .trig-numerator,.trig-denominator{padding:0 .25rem;transition:color .15s ease,background-color .15s ease}
 .trig-numerator{border-bottom:1px solid currentColor;padding-bottom:.08em}
 .trig-denominator{padding-top:.08em}
-.trig-numerator.is-highlighted{color:#c2410c;background:#ffedd5}
-.trig-denominator.is-highlighted{color:#1d4ed8;background:#dbeafe}
 .trig-diagram{display:block;width:100%;max-width:370px;height:auto;margin:.4rem auto}
 .trig-diagram .triangle-fill{fill:#eff6ff;stroke:none}
 .trig-diagram .triangle-side{fill:none;stroke:#334155;stroke-width:3;stroke-linecap:round;transition:stroke .15s ease,stroke-width .15s ease}
-.trig-diagram .triangle-side.is-numerator{stroke:#ea580c;stroke-width:5}
-.trig-diagram .triangle-side.is-denominator{stroke:#2563eb;stroke-width:5}
 .trig-diagram .vertex{fill:#0f172a;font:700 16px system-ui,sans-serif}
 .trig-diagram .side-label{fill:#475569;font:13px system-ui,sans-serif;transition:fill .15s ease}
-.trig-diagram .side-label.is-numerator{fill:#c2410c}
-.trig-diagram .side-label.is-denominator{fill:#1d4ed8}
+.trig-equation .side-AB{color:#b91c1c;background:#fee2e2}
+.trig-equation .side-AC{color:#c2410c;background:#ffedd5}
+.trig-equation .side-BC{color:#1d4ed8;background:#dbeafe}
+.trig-diagram .triangle-side.side-AB{stroke:#b91c1c;stroke-width:5}
+.trig-diagram .triangle-side.side-AC{stroke:#c2410c;stroke-width:5}
+.trig-diagram .triangle-side.side-BC{stroke:#1d4ed8;stroke-width:5}
+.trig-diagram .side-label.side-AB{fill:#b91c1c}
+.trig-diagram .side-label.side-AC{fill:#c2410c}
+.trig-diagram .side-label.side-BC{fill:#1d4ed8}
 .trig-diagram .right-angle{fill:none;stroke:#334155;stroke-width:2}
 .figure-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:1rem;align-items:center}
 .steps{padding-left:1.4rem}.steps>li{margin:.9rem 0}.steps ul{margin:.4rem 0}
@@ -203,19 +206,23 @@ document.addEventListener("DOMContentLoaded",function(){
  if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false});}
       const diagram=document.getElementById("triangle-abc");
       if(diagram){
-        const clearDiagram=()=>diagram.querySelectorAll(".is-numerator,.is-denominator").forEach(side=>side.classList.remove("is-numerator","is-denominator"));
+        const sideClasses=["side-AB","side-AC","side-BC"];
+        const clearDiagram=()=>diagram.querySelectorAll(".side-AB,.side-AC,.side-BC").forEach(side=>side.classList.remove(...sideClasses));
         document.querySelectorAll(".trig-equation").forEach(formula=>{
+          const clearFormula=()=>formula.querySelectorAll(".trig-numerator,.trig-denominator").forEach(part=>part.classList.remove(...sideClasses));
           const highlight=()=>{
             clearDiagram();
+            clearFormula();
             formula.classList.add("is-active");
-            formula.querySelector(".trig-numerator").classList.add("is-highlighted");
-            formula.querySelector(".trig-denominator").classList.add("is-highlighted");
-            diagram.querySelectorAll('[data-side="'+formula.dataset.numSide+'"]').forEach(side=>side.classList.add("is-numerator"));
-            diagram.querySelectorAll('[data-side="'+formula.dataset.denSide+'"]').forEach(side=>side.classList.add("is-denominator"));
+            const numSide=formula.dataset.numSide,denSide=formula.dataset.denSide;
+            formula.querySelector(".trig-numerator").classList.add("side-"+numSide);
+            formula.querySelector(".trig-denominator").classList.add("side-"+denSide);
+            diagram.querySelectorAll('[data-side="'+numSide+'"]').forEach(side=>side.classList.add("side-"+numSide));
+            diagram.querySelectorAll('[data-side="'+denSide+'"]').forEach(side=>side.classList.add("side-"+denSide));
           };
           const reset=()=>{
             formula.classList.remove("is-active");
-            formula.querySelectorAll(".is-highlighted").forEach(part=>part.classList.remove("is-highlighted"));
+            clearFormula();
             clearDiagram();
           };
           formula.addEventListener("pointerenter",highlight);
