@@ -241,7 +241,7 @@ document.addEventListener("DOMContentLoaded",function(){
   const midX=(B.x+C.x)/2-12*Math.sin(rad),midY=(B.y+C.y)/2-12*Math.cos(rad);
   const hyp=document.getElementById("lab-h");hyp.setAttribute("x",midX);hyp.setAttribute("y",midY);hyp.setAttribute("transform","rotate("+(-deg)+" "+midX+" "+midY+")");
   const ab=(10*Math.cos(rad)).toFixed(2).replace(".",","),ac=(10*Math.sin(rad)).toFixed(2).replace(".",",");
-  document.const frac=(n,d)=>"<span class=live-fraction><span>"+n+"</span><span class=live-rule></span><span>"+d+"</span></span>";
+  const frac=(n,d)=>"<span class=live-fraction><span>"+n+"</span><span class=live-rule></span><span>"+d+"</span></span>";
   document.getElementById("trig-values").innerHTML="<span>cos( B̂ ) = "+frac("AB","BC")+" = "+frac(ab,"10")+" ≈ "+Math.cos(rad).toFixed(3).replace(".",",")+"</span><span>sin( B̂ ) = "+frac("AC","BC")+" = "+frac(ac,"10")+" ≈ "+Math.sin(rad).toFixed(3).replace(".",",")+"</span><span>tan( B̂ ) = "+frac("AC","AB")+" = "+frac(ac,ab)+" ≈ "+Math.tan(rad).toFixed(3).replace(".",",")+"</span>";
  }
  angleSlider.addEventListener("input",updateTriangle);updateTriangle();
