@@ -40,6 +40,7 @@ main{min-width:0}.course-nav,.card{background:#fff;border:1px solid var(--line);
 .trig-diagram .triangle-fill{fill:#eff6ff;stroke:none}
 .trig-diagram .triangle-side{fill:none;stroke:#334155;stroke-width:3;stroke-linecap:round;transition:stroke .15s ease,stroke-width .15s ease}
 .trig-diagram .vertex{fill:#0f172a;font:700 16px system-ui,sans-serif}
+.trig-diagram .angle-vertex{font-weight:900;fill:#0f172a}
 .trig-diagram .side-label{fill:#475569;font:13px system-ui,sans-serif;transition:fill .15s ease}
 .trig-equation .side-AB{color:#a16207;background:#fef9c3}
 .trig-equation .side-AC{color:#008000!important;background:#dcfce7!important}
@@ -95,6 +96,23 @@ footer{padding:.8rem 1.25rem;color:#cbd5e1;background:#0f172a;text-align:center;
 <li>la <strong>tangente</strong> d’un angle aigu est le quotient \(\dfrac{\text{côté opposé de l’angle}}{\text{côté adjacent de l’angle}}\).</li>
 </ul></div>
 <p>Ces relations trigonométriques permettent de calculer une longueur ou un angle dans un triangle rectangle.</p>
+<div class="figure-pair"><div><p>Pour l’angle aigu \(\widehat{ABC}\) du triangle \(ABC\) rectangle en \(A\) :</p>
+<ul class="trig-equations">
+<li><span class="trig-equation" tabindex="0" role="group" data-diagram="triangle-relations" data-num-side="AB" data-den-side="BC" aria-label="Cosinus de l’angle ABC : BA sur BC"><span class="equation-name">\(\cos\widehat{ABC}=\)</span><span class="trig-fraction" aria-hidden="true"><span class="trig-numerator">BA</span><span class="trig-denominator">BC</span></span></span></li>
+<li><span class="trig-equation" tabindex="0" role="group" data-diagram="triangle-relations" data-num-side="AC" data-den-side="BC" aria-label="Sinus de l’angle ABC : AC sur BC"><span class="equation-name">\(\sin\widehat{ABC}=\)</span><span class="trig-fraction" aria-hidden="true"><span class="trig-numerator">AC</span><span class="trig-denominator">BC</span></span></span></li>
+<li><span class="trig-equation" tabindex="0" role="group" data-diagram="triangle-relations" data-num-side="AC" data-den-side="AB" aria-label="Tangente de l’angle ABC : AC sur AB"><span class="equation-name">\(\tan\widehat{ABC}=\)</span><span class="trig-fraction" aria-hidden="true"><span class="trig-numerator">AC</span><span class="trig-denominator">AB</span></span></span></li>
+</ul></div>
+<figure class="course-figure"><svg id="triangle-relations" class="trig-diagram" viewBox="0 0 410 220" role="img" aria-label="Triangle ABC rectangle en A : AB est adjacent, AC est opposé et BC est l’hypoténuse pour l’angle ABC.">
+<path class="triangle-fill" d="M40 155 L300 155 L300 45 Z"/>
+<line class="triangle-side" data-side="AB" x1="40" y1="155" x2="300" y2="155"/>
+<line class="triangle-side" data-side="AC" x1="300" y1="155" x2="300" y2="45"/>
+<line class="triangle-side" data-side="BC" x1="40" y1="155" x2="300" y2="45"/>
+<path class="right-angle" d="M280 155 L280 135 L300 135"/>
+<text class="vertex angle-vertex" font-weight="900" x="25" y="160">B</text><text class="vertex" x="305" y="170">A</text><text class="vertex" x="305" y="43">C</text>
+<text class="side-label" data-side="AB" x="105" y="181">Côté adjacent</text>
+<text class="side-label" data-side="AC" x="310" y="102">Côté opposé</text>
+<text class="side-label" data-side="BC" x="100" y="96">Hypoténuse</text>
+</svg><figcaption>Survole une formule pour repérer les côtés utilisés.</figcaption></figure></div>
 </section>
 
 <section class="card" id="exemple-abc">
@@ -208,33 +226,32 @@ Avec les touches « seconde » puis « tan » sur la calculatrice, on trouve :
 <script>
 document.addEventListener("DOMContentLoaded",function(){
  if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false});}
-      const diagram=document.getElementById("triangle-abc");
-      if(diagram){
-        const sideClasses=["side-AB","side-AC","side-BC"];
+      const sideClasses=["side-AB","side-AC","side-BC"];
+      document.querySelectorAll(".trig-equation").forEach(formula=>{
+        const diagram=document.getElementById(formula.dataset.diagram||"triangle-abc");
+        if(!diagram)return;
         const clearDiagram=()=>diagram.querySelectorAll(".side-AB,.side-AC,.side-BC").forEach(side=>side.classList.remove(...sideClasses));
-        document.querySelectorAll(".trig-equation").forEach(formula=>{
-          const clearFormula=()=>formula.querySelectorAll(".trig-numerator,.trig-denominator").forEach(part=>part.classList.remove(...sideClasses));
-          const highlight=()=>{
-            clearDiagram();
-            clearFormula();
-            formula.classList.add("is-active");
-            const numSide=formula.dataset.numSide,denSide=formula.dataset.denSide;
-            formula.querySelector(".trig-numerator").classList.add("side-"+numSide);
-            formula.querySelector(".trig-denominator").classList.add("side-"+denSide);
-            diagram.querySelectorAll('[data-side="'+numSide+'"]').forEach(side=>side.classList.add("side-"+numSide));
-            diagram.querySelectorAll('[data-side="'+denSide+'"]').forEach(side=>side.classList.add("side-"+denSide));
-          };
-          const reset=()=>{
-            formula.classList.remove("is-active");
-            clearFormula();
-            clearDiagram();
-          };
-          formula.addEventListener("pointerenter",highlight);
-          formula.addEventListener("pointerleave",reset);
-          formula.addEventListener("focus",highlight);
-          formula.addEventListener("blur",reset);
-        });
-      }
+        const clearFormula=()=>formula.querySelectorAll(".trig-numerator,.trig-denominator").forEach(part=>part.classList.remove(...sideClasses));
+        const highlight=()=>{
+          clearDiagram();
+          clearFormula();
+          formula.classList.add("is-active");
+          const numSide=formula.dataset.numSide,denSide=formula.dataset.denSide;
+          formula.querySelector(".trig-numerator").classList.add("side-"+numSide);
+          formula.querySelector(".trig-denominator").classList.add("side-"+denSide);
+          diagram.querySelectorAll('[data-side="'+numSide+'"]').forEach(side=>side.classList.add("side-"+numSide));
+          diagram.querySelectorAll('[data-side="'+denSide+'"]').forEach(side=>side.classList.add("side-"+denSide));
+        };
+        const reset=()=>{
+          formula.classList.remove("is-active");
+          clearFormula();
+          clearDiagram();
+        };
+        formula.addEventListener("pointerenter",highlight);
+        formula.addEventListener("pointerleave",reset);
+        formula.addEventListener("focus",highlight);
+        formula.addEventListener("blur",reset);
+      });
       const angleSlider=document.getElementById("angle");
  function updateTriangle(){
   const deg=Number(angleSlider.value),rad=deg*Math.PI/180;
