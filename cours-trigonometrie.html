@@ -262,14 +262,16 @@ document.addEventListener("DOMContentLoaded",function(){
   draw("vin",15,9.3,28,178,{adj:"VI",opp:"IN",hyp:"VN",start:"V",right:"I",top:"N"});
   const fmt=n=>n.toFixed(2).replace(".",",");
   const fraction=(n,d)=>`<span class="live-fraction"><span>${n}</span><span class="live-rule"></span><span>${d}</span></span>`;
-  const result=(kind,value,numerator,denominator,numerator2,denominator2)=>{
+  const result=(kind,value,angle1,numerator,denominator,angle2,numerator2,denominator2,nValue,dValue,nValue2,dValue2)=>{
     const shown=fmt(value);
-    return `<div class="live-equation"><strong>${kind} :</strong><span class="live-eq-group">EAU : ${kind.toLowerCase()}(${"angle"}) = ${fraction(numerator,denominator)} = ${shown}</span><span class="live-eq-group">VIN : ${kind.toLowerCase()}(${"angle"}) = ${fraction(numerator2,denominator2)} = ${shown}</span><span class="same-result">même résultat : ${shown}</span></div>`;
+    const equation=(angle,n,d,nLen,dLen)=>`${kind.toLowerCase()}(${angle}) = ${fraction(n,d)} = ${fraction(fmt(nLen),fmt(dLen))} ≈ ${shown}`;
+    return `<div class="live-equation"><strong>${kind} :</strong><span class="live-eq-group">EAU : ${equation(angle1,numerator,denominator,nValue,dValue)}</span><span class="live-eq-group">VIN : ${equation(angle2,numerator2,denominator2,nValue2,dValue2)}</span><span class="same-result">même résultat : ${shown}</span></div>`;
   };
+  const adjacent10=10*Math.cos(rad),opposite10=10*Math.sin(rad),adjacent15=15*Math.cos(rad),opposite15=15*Math.sin(rad);
   document.getElementById("trig-values").innerHTML=
-    result("Cosinus",Math.cos(rad),"EA","EU","VI","VN")+
-    result("Sinus",Math.sin(rad),"AU","EU","IN","VN")+
-    result("Tangente",Math.tan(rad),"AU","EA","IN","VI");
+    result("Cosinus",Math.cos(rad),"∠AEU","EA","EU","∠IVN","VI","VN",adjacent10,10,adjacent15,15)+
+    result("Sinus",Math.sin(rad),"∠AEU","AU","EU","∠IVN","IN","VN",opposite10,10,opposite15,15)+
+    result("Tangente",Math.tan(rad),"∠AEU","AU","EA","∠IVN","IN","VI",opposite10,adjacent10,opposite15,adjacent15);
  }
  angleSlider.addEventListener("input",updateTriangle);updateTriangle();
 });
