@@ -51,7 +51,7 @@ main{min-width:0}.course-nav,.card{background:#fff;border:1px solid var(--line);
 .trig-diagram .side-label.side-AC{fill:#008000!important}
 .trig-diagram .side-label.side-BC{fill:#1d4ed8}
 .trig-diagram .right-angle{fill:none;stroke:#334155;stroke-width:2}
-.live-triangle-pair{display:flex;justify-content:center;gap:0;align-items:flex-start}.live-triangle-pair .course-figure{flex:0 1 520px;min-width:0;margin:.35rem 0}.live-triangle-pair figcaption{display:block;width:100%;margin:.25rem auto 0;text-align:center}.live-triangle{width:100%;max-width:520px;height:auto;margin:.35rem auto}.live-fill{fill:#eff6ff;stroke:none}.live-sides{fill:none;stroke:#334155;stroke-width:3;stroke-linejoin:round}.live-square{fill:none;stroke:#334155;stroke-width:2}.live-arc{fill:none;stroke:#ea580c;stroke-width:2}.live-label{fill:#1d4ed8;font:14px system-ui,sans-serif}.live-vertex{fill:#0f172a;font:700 16px system-ui,sans-serif}.live-angle{fill:#ea580c;font:13px system-ui,sans-serif}.live-equations{display:block;overflow-x:auto;margin-top:.5rem}.live-equation-table{width:100%;min-width:1120px;table-layout:fixed;border-collapse:separate;border-spacing:0 .35rem}.live-equation-table th,.live-equation-table td{padding:.45rem .6rem;text-align:left;vertical-align:middle;background:#fff}.live-equation-table thead th{color:var(--muted);font-size:.95rem}.live-equation-table thead th:first-child{width:7rem}.live-equation-table tbody th{width:7rem;border-radius:6px 0 0 6px}.live-equation-table tbody td:last-child{border-radius:0 6px 6px 0}.trig-result{padding:.05rem .25rem;border-radius:4px;font-weight:700}.trig-cosinus .trig-result{color:#1e40af;background:#dbeafe}.trig-sinus .trig-result{color:#7e22ce;background:#f3e8ff}.trig-tangente .trig-result{color:#9a3412;background:#ffedd5}.live-eq-group{white-space:nowrap}.live-fraction{display:inline-grid;grid-template-rows:auto 1px auto;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .2rem;min-width:1.6em}.live-fraction span{padding:0 .12rem}.live-fraction .live-rule{height:1px;margin:1px 0;background:currentColor}
+.live-triangle-pair{display:flex;justify-content:center;gap:0;align-items:flex-start}.live-triangle-pair .course-figure{flex:0 1 520px;min-width:0;margin:.35rem 0}.live-triangle-pair figcaption{display:block;width:100%;margin:.25rem auto 0;padding-left:5.4%;text-align:left}.live-triangle{width:100%;max-width:520px;height:auto;margin:.35rem auto}.live-fill{fill:#eff6ff;stroke:none}.live-sides{fill:none;stroke:#334155;stroke-width:3;stroke-linejoin:round}.live-square{fill:none;stroke:#334155;stroke-width:2}.live-arc{fill:none;stroke:#ea580c;stroke-width:2}.live-label{fill:#1d4ed8;font:14px system-ui,sans-serif}.live-vertex{fill:#0f172a;font:700 16px system-ui,sans-serif}.live-angle{fill:#ea580c;font:13px system-ui,sans-serif}.live-equations{display:block;overflow-x:auto;margin-top:.5rem}.live-equation-table{width:100%;min-width:1120px;table-layout:fixed;border-collapse:separate;border-spacing:0 .35rem}.live-equation-table th,.live-equation-table td{padding:.45rem .6rem;text-align:left;vertical-align:middle;background:#fff}.live-equation-table thead th{color:var(--muted);font-size:.95rem}.live-equation-table thead th:first-child{width:7rem}.live-equation-table tbody th{width:7rem;border-radius:6px 0 0 6px}.live-equation-table tbody td:last-child{border-radius:0 6px 6px 0}.trig-result{padding:.05rem .25rem;border-radius:4px;font-weight:700}.trig-cosinus .trig-result{color:#1e40af;background:#dbeafe}.trig-sinus .trig-result{color:#7e22ce;background:#f3e8ff}.trig-tangente .trig-result{color:#9a3412;background:#ffedd5}.live-eq-group{white-space:nowrap}.live-fraction{display:inline-grid;grid-template-rows:auto 1px auto;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .2rem;min-width:1.6em}.live-fraction span{padding:0 .12rem}.live-fraction .live-rule{height:1px;margin:1px 0;background:currentColor}
 
 .figure-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:1rem;align-items:center}
 .steps{padding-left:1.4rem}.steps>li{margin:.9rem 0}.steps ul{margin:.4rem 0}
@@ -264,16 +264,17 @@ document.addEventListener("DOMContentLoaded",function(){
   const fmt=n=>n.toFixed(2).replace(".",",");
   const fraction=(n,d)=>`<span class="live-fraction"><span>${n}</span><span class="live-rule"></span><span>${d}</span></span>`;
   const adjacent15=15*Math.cos(rad),opposite15=15*Math.sin(rad),adjacent20=20*Math.cos(rad),opposite20=20*Math.sin(rad);
-  const result=(kind,value,angle1,numerator,denominator,angle2,numerator2,denominator2,nValue,dValue,nValue2,dValue2)=>{
-    const shown=fmt(value);
-    const equation=(angle,n,d,nLen,dLen)=>kind.toLowerCase()+"("+angle+") = "+fraction(n,d)+" = "+fraction(fmt(nLen),fmt(dLen))+" ≈ <span class=\"trig-result\">"+shown+"</span>";
+  const angleAEU="<span class=\"math-inline\">\\(\\widehat{AEU}\\)</span>";
+  const angleIVN="<span class=\"math-inline\">\\(\\widehat{IVN}\\)</span>";
+  const equation=(angle,n,d,nLen,dLen)=>kind.toLowerCase()+"("+angle+") = "+fraction(n,d)+" = "+fraction(fmt(nLen),fmt(dLen))+" ≈ <span class=\"trig-result\">"+shown+"</span>";
     return "<tr class=\"trig-"+kind.toLowerCase()+"\"><th scope=\"row\">"+kind+"</th><td>"+equation(angle1,numerator,denominator,nValue,dValue)+"</td><td>"+equation(angle2,numerator2,denominator2,nValue2,dValue2)+"</td></tr>";
   };
   document.getElementById("trig-values").innerHTML="<table class=\"live-equation-table\"><thead><tr><th>Relation</th><th>Triangle EAU</th><th>Triangle VIN</th></tr></thead><tbody>"+
-    result("Cosinus",Math.cos(rad),"∠AEU","EA","EU","∠IVN","VI","VN",adjacent15,15,adjacent20,20)+
-    result("Sinus",Math.sin(rad),"∠AEU","AU","EU","∠IVN","IN","VN",opposite15,15,opposite20,20)+
-    result("Tangente",Math.tan(rad),"∠AEU","AU","EA","∠IVN","IN","VI",opposite15,adjacent15,opposite20,adjacent20)+
+    result("Cosinus",Math.cos(rad),angleAEU,"EA","EU",angleIVN,"VI","VN",adjacent15,15,adjacent20,20)+
+    result("Sinus",Math.sin(rad),angleAEU,"AU","EU",angleIVN,"IN","VN",opposite15,15,opposite20,20)+
+    result("Tangente",Math.tan(rad),angleAEU,"AU","EA",angleIVN,"IN","VI",opposite15,adjacent15,opposite20,adjacent20)+
     "</tbody></table>";
+  if(window.renderMathInElement){renderMathInElement(document.getElementById("trig-values"),{delimiters:[{left:"\\(",right:"\\)",display:false}],throwOnError:false});}
  }
  angleSlider.addEventListener("input",updateTriangle);updateTriangle();
 });
