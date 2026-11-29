@@ -51,6 +51,7 @@ main{min-width:0}.course-nav,.card{background:#fff;border:1px solid var(--line);
 .trig-diagram .side-label.side-AC{fill:#008000!important}
 .trig-diagram .side-label.side-BC{fill:#1d4ed8}
 .trig-diagram .right-angle{fill:none;stroke:#334155;stroke-width:2}
+.comparison-diagram{display:block;width:100%;max-width:330px;height:auto;margin:.35rem auto}.comparison-equations{padding:.55rem .85rem;background:#f8fafc;border:1px solid var(--line);border-radius:8px}.comparison-equations p{margin:.65rem 0}.comparison-equations mark{padding:.08rem .3rem;color:#14532d;background:#bbf7d0;border-radius:4px}.comparison-triangles{margin:.75rem 0}
 .figure-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:1rem;align-items:center}
 .steps{padding-left:1.4rem}.steps>li{margin:.9rem 0}.steps ul{margin:.4rem 0}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;margin:.6rem 0}.controls label{display:flex;align-items:center;gap:.45rem}
@@ -118,6 +119,37 @@ footer{padding:.8rem 1.25rem;color:#cbd5e1;background:#0f172a;text-align:center;
 <text class="side-label" data-side="AC" x="310" y="102">Côté opposé</text>
 <text class="side-label" data-side="BC" x="100" y="96">Hypoténuse</text>
 </svg><figcaption>Les trois rapports trigonométriques pour l’angle \(\widehat{ABC}\).</figcaption></figure></div>
+
+<section class="card" id="comparaison-eau-vin">
+<h2>Comparer deux triangles — EAU et VIN</h2>
+<p>Les triangles <strong>EAU</strong> et <strong>VIN</strong> sont rectangles respectivement en A et en I. Ils ont le même angle aigu (en E et en V) et leurs côtés sont proportionnels.</p>
+<div class="example-grid comparison-triangles">
+<figure class="course-figure">
+<svg class="comparison-diagram" viewBox="0 0 330 230" role="img" aria-label="Triangle EAU rectangle en A : EA égale 8 cm, AU égale 6 cm, EU égale 10 cm, angle E égal à environ 37 degrés.">
+<path class="triangle-fill" d="M35 185 L275 185 L275 5 Z"/><path class="triangle-side" d="M35 185 L275 185 L275 5 Z"/>
+<path class="right-angle" d="M255 185 L255 165 L275 165"/>
+<text class="vertex" x="18" y="194">E</text><text class="vertex" x="280" y="200">A</text><text class="vertex" x="280" y="17">U</text>
+<text class="side-label" x="135" y="207">8 cm</text><text class="side-label" x="282" y="98">6 cm</text><text class="side-label" x="130" y="80">10 cm</text>
+<text class="side-label" x="38" y="166">37°</text></svg>
+<figcaption><strong>Triangle EAU</strong> · hypoténuse EU = 10 cm</figcaption></figure>
+<figure class="course-figure">
+<svg class="comparison-diagram" viewBox="0 0 330 230" role="img" aria-label="Triangle VIN rectangle en I : VI égale 12 cm, IN égale 9 cm, VN égale 15 cm, angle V égal à environ 37 degrés.">
+<path class="triangle-fill" d="M35 185 L275 185 L275 5 Z"/><path class="triangle-side" d="M35 185 L275 185 L275 5 Z"/>
+<path class="right-angle" d="M255 185 L255 165 L275 165"/>
+<text class="vertex" x="18" y="194">V</text><text class="vertex" x="280" y="200">I</text><text class="vertex" x="280" y="17">N</text>
+<text class="side-label" x="132" y="207">12 cm</text><text class="side-label" x="282" y="98">9 cm</text><text class="side-label" x="130" y="80">15 cm</text>
+<text class="side-label" x="38" y="166">37°</text></svg>
+<figcaption><strong>Triangle VIN</strong> · hypoténuse VN = 15 cm</figcaption></figure>
+</div>
+<p>Pour les angles égaux \(\widehat{AEU}=\widehat{IVN}\), les rapports donnent les mêmes résultats :</p>
+<div class="comparison-equations" aria-label="Comparaison des rapports trigonométriques">
+<p><strong>Cosinus :</strong> \(\cos(\widehat{AEU})=\dfrac{EA}{EU}=\dfrac{8}{10}=\) <mark>0,8</mark> &nbsp;·&nbsp; \(\cos(\widehat{IVN})=\dfrac{VI}{VN}=\dfrac{12}{15}=\) <mark>0,8</mark></p>
+<p><strong>Sinus :</strong> \(\sin(\widehat{AEU})=\dfrac{AU}{EU}=\dfrac{6}{10}=\) <mark>0,6</mark> &nbsp;·&nbsp; \(\sin(\widehat{IVN})=\dfrac{IN}{VN}=\dfrac{9}{15}=\) <mark>0,6</mark></p>
+<p><strong>Tangente :</strong> \(\tan(\widehat{AEU})=\dfrac{AU}{EA}=\dfrac{6}{8}=\) <mark>0,75</mark> &nbsp;·&nbsp; \(\tan(\widehat{IVN})=\dfrac{IN}{VI}=\dfrac{9}{12}=\) <mark>0,75</mark></p>
+</div>
+<p class="note">Les deux triangles ont des dimensions différentes, mais comme leurs angles sont les mêmes, chaque rapport trigonométrique a la même valeur.</p>
+</section>
+
 </section>
 
 
