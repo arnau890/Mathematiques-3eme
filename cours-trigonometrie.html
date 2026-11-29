@@ -51,7 +51,7 @@ main{min-width:0}.course-nav,.card{background:#fff;border:1px solid var(--line);
 .trig-diagram .side-label.side-AC{fill:#008000!important}
 .trig-diagram .side-label.side-BC{fill:#1d4ed8}
 .trig-diagram .right-angle{fill:none;stroke:#334155;stroke-width:2}
-.live-triangle-pair{display:flex;justify-content:center;gap:0;align-items:flex-start}.live-triangle-pair .course-figure{flex:0 1 520px;min-width:0;margin:.35rem 0}.live-triangle-pair figcaption{text-align:center}.live-triangle{width:100%;max-width:520px;height:auto;margin:.35rem auto}.live-fill{fill:#eff6ff;stroke:none}.live-sides{fill:none;stroke:#334155;stroke-width:3;stroke-linejoin:round}.live-square{fill:none;stroke:#334155;stroke-width:2}.live-arc{fill:none;stroke:#ea580c;stroke-width:2}.live-label{fill:#1d4ed8;font:14px system-ui,sans-serif}.live-vertex{fill:#0f172a;font:700 16px system-ui,sans-serif}.live-angle{fill:#ea580c;font:13px system-ui,sans-serif}.live-equations{display:block;overflow-x:auto;margin-top:.5rem}.live-equation-table{width:100%;min-width:1120px;table-layout:fixed;border-collapse:separate;border-spacing:0 .35rem}.live-equation-table th,.live-equation-table td{padding:.45rem .6rem;text-align:left;vertical-align:middle;background:#fff}.live-equation-table thead th{color:var(--muted);font-size:.95rem}.live-equation-table thead th:first-child{width:7rem}.live-equation-table tbody th{width:7rem;border-radius:6px 0 0 6px}.live-equation-table tbody td:last-child{border-radius:0 6px 6px 0}.trig-result{padding:.05rem .25rem;border-radius:4px;font-weight:700}.trig-cosinus .trig-result{color:#1e40af;background:#dbeafe}.trig-sinus .trig-result{color:#7e22ce;background:#f3e8ff}.trig-tangente .trig-result{color:#9a3412;background:#ffedd5}.live-eq-group{white-space:nowrap}.live-fraction{display:inline-grid;grid-template-rows:auto 1px auto;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .2rem;min-width:1.6em}.live-fraction span{padding:0 .12rem}.live-fraction .live-rule{height:1px;margin:1px 0;background:currentColor}
+.live-triangle-pair{display:flex;justify-content:center;gap:0;align-items:flex-start}.live-triangle-pair .course-figure{flex:0 1 520px;min-width:0;margin:.35rem 0}.live-triangle-pair figcaption{display:block;width:100%;margin:.25rem auto 0;text-align:center}.live-triangle{width:100%;max-width:520px;height:auto;margin:.35rem auto}.live-fill{fill:#eff6ff;stroke:none}.live-sides{fill:none;stroke:#334155;stroke-width:3;stroke-linejoin:round}.live-square{fill:none;stroke:#334155;stroke-width:2}.live-arc{fill:none;stroke:#ea580c;stroke-width:2}.live-label{fill:#1d4ed8;font:14px system-ui,sans-serif}.live-vertex{fill:#0f172a;font:700 16px system-ui,sans-serif}.live-angle{fill:#ea580c;font:13px system-ui,sans-serif}.live-equations{display:block;overflow-x:auto;margin-top:.5rem}.live-equation-table{width:100%;min-width:1120px;table-layout:fixed;border-collapse:separate;border-spacing:0 .35rem}.live-equation-table th,.live-equation-table td{padding:.45rem .6rem;text-align:left;vertical-align:middle;background:#fff}.live-equation-table thead th{color:var(--muted);font-size:.95rem}.live-equation-table thead th:first-child{width:7rem}.live-equation-table tbody th{width:7rem;border-radius:6px 0 0 6px}.live-equation-table tbody td:last-child{border-radius:0 6px 6px 0}.trig-result{padding:.05rem .25rem;border-radius:4px;font-weight:700}.trig-cosinus .trig-result{color:#1e40af;background:#dbeafe}.trig-sinus .trig-result{color:#7e22ce;background:#f3e8ff}.trig-tangente .trig-result{color:#9a3412;background:#ffedd5}.live-eq-group{white-space:nowrap}.live-fraction{display:inline-grid;grid-template-rows:auto 1px auto;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .2rem;min-width:1.6em}.live-fraction span{padding:0 .12rem}.live-fraction .live-rule{height:1px;margin:1px 0;background:currentColor}
 
 .figure-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:1rem;align-items:center}
 .steps{padding-left:1.4rem}.steps>li{margin:.9rem 0}.steps ul{margin:.4rem 0}
@@ -60,7 +60,7 @@ input[type=range]{accent-color:var(--blue)}
 button{padding:.45rem .75rem;color:#fff;background:var(--blue);border:0;border-radius:7px;font:inherit;cursor:pointer}button:hover{background:var(--blue-dark)}
 .graph{display:block;width:100%;height:auto;background:white;border:1px solid var(--line);border-radius:8px}
 .triangle-interactive{max-width:460px;max-height:230px;margin:.25rem auto}.triangle-interactive+.status{width:100%;max-width:none;margin:.35rem auto 0;text-align:center}
-#atelier{padding:.75rem 1rem}#atelier>p{margin:.25rem 0}.controls{margin:.35rem 0}
+#atelier{padding:.35rem 1rem}#atelier>h2{margin-top:0}#atelier>p{margin:.1rem 0}.controls{margin:.25rem 0}
 .status{padding:.6rem .75rem;background:#eff6ff;border-radius:7px}
 .live-equations{font-size:.92rem}
 footer{padding:.8rem 1.25rem;color:#cbd5e1;background:#0f172a;text-align:center;font-size:.82rem}
@@ -123,11 +123,11 @@ footer{padding:.8rem 1.25rem;color:#cbd5e1;background:#0f172a;text-align:center;
 <p>Déplace le curseur : les triangles EAU et VIN changent ensemble. Leurs hypoténuses mesurent respectivement 15 cm et 20 cm.</p>
 <div class="controls"><label for="angle">Angle aigu : <output id="angle-out">40°</output></label><input id="angle" type="range" min="20" max="70" value="40" aria-label="Mesure de l’angle aigu commune aux deux triangles"></div>
 <div class="live-triangle-pair">
-<figure class="course-figure"><svg id="triangle-eau" class="graph live-triangle" viewBox="0 0 520 350" role="img" aria-label="Triangle EAU rectangle en A, hypoténuse EU de 15 cm">
+<figure class="course-figure"><svg id="triangle-eau" class="graph live-triangle" viewBox="0 0 520 280" role="img" aria-label="Triangle EAU rectangle en A, hypoténuse EU de 15 cm">
 <path id="eau-fill" class="live-fill"/><path id="eau-sides" class="live-sides"/><path id="eau-square" class="live-square"/><path id="eau-arc" class="live-arc"/>
 <text id="eau-label-adj" class="live-label"></text><text id="eau-label-opp" class="live-label"></text><text id="eau-label-hyp" class="live-label" text-anchor="middle"></text>
 <text id="eau-E" class="live-vertex">E</text><text id="eau-A" class="live-vertex">A</text><text id="eau-U" class="live-vertex">U</text><text id="eau-angle" class="live-angle"></text></svg><figcaption><strong>Triangle EAU</strong> · EU = 15 cm, rectangle en A</figcaption></figure>
-<figure class="course-figure"><svg id="triangle-vin" class="graph live-triangle" viewBox="0 0 520 350" role="img" aria-label="Triangle VIN rectangle en I, hypoténuse VN de 20 cm">
+<figure class="course-figure"><svg id="triangle-vin" class="graph live-triangle" viewBox="0 0 520 280" role="img" aria-label="Triangle VIN rectangle en I, hypoténuse VN de 20 cm">
 <path id="vin-fill" class="live-fill"/><path id="vin-sides" class="live-sides"/><path id="vin-square" class="live-square"/><path id="vin-arc" class="live-arc"/>
 <text id="vin-label-adj" class="live-label"></text><text id="vin-label-opp" class="live-label"></text><text id="vin-label-hyp" class="live-label" text-anchor="middle"></text>
 <text id="vin-V" class="live-vertex">V</text><text id="vin-I" class="live-vertex">I</text><text id="vin-N" class="live-vertex">N</text><text id="vin-angle" class="live-angle"></text></svg><figcaption><strong>Triangle VIN</strong> · VN = 20 cm, rectangle en I</figcaption></figure>
@@ -239,7 +239,8 @@ document.addEventListener("DOMContentLoaded",function(){
  function updateTriangle(){
   const deg=Number(angleSlider.value),rad=deg*Math.PI/180;
   document.getElementById("angle-out").textContent=deg+"°";
-  const draw=(prefix,hyp,scale,left,baseline,labels)=>{
+  const draw=(prefix,hyp,scale,left,labels)=>{
+    const baseline=(280+hyp*Math.sin(rad)*scale)/2;
     const B={x:left,y:baseline},A={x:left+hyp*Math.cos(rad)*scale,y:baseline},C={x:A.x,y:baseline-hyp*Math.sin(rad)*scale};
     const get=id=>document.getElementById(prefix+id);
     get("-fill").setAttribute("d",`M${B.x} ${B.y} L${A.x} ${A.y} L${C.x} ${C.y} Z`);
@@ -258,8 +259,8 @@ document.addEventListener("DOMContentLoaded",function(){
     get("-"+labels.top).setAttribute("x",C.x+5);get("-"+labels.top).setAttribute("y",C.y);
     get("-angle").setAttribute("x",B.x+34);get("-angle").setAttribute("y",B.y-5);get("-angle").textContent=deg+"°";
   };
-  draw("eau",15,14,28,320,{adj:"EA",opp:"AU",hyp:"EU",start:"E",right:"A",top:"U"});
-  draw("vin",20,14,28,320,{adj:"VI",opp:"IN",hyp:"VN",start:"V",right:"I",top:"N"});
+  draw("eau",15,14,28,{adj:"EA",opp:"AU",hyp:"EU",start:"E",right:"A",top:"U"});
+  draw("vin",20,14,28,{adj:"VI",opp:"IN",hyp:"VN",start:"V",right:"I",top:"N"});
   const fmt=n=>n.toFixed(2).replace(".",",");
   const fraction=(n,d)=>`<span class="live-fraction"><span>${n}</span><span class="live-rule"></span><span>${d}</span></span>`;
   const adjacent15=15*Math.cos(rad),opposite15=15*Math.sin(rad),adjacent20=20*Math.cos(rad),opposite20=20*Math.sin(rad);
