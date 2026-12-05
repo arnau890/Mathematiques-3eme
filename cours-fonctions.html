@@ -353,7 +353,7 @@
               </g>
             </g>
             <g class="point">
-              <circle id="moving-point" class="draggable-point" cx="45" cy="25" r="5" data-x="−3" data-y="5" tabindex="0" role="slider" aria-label="Point mobile sur la courbe" aria-valuemin="-3" aria-valuemax="3" aria-valuenow="-3" aria-valuetext="(−3  ;f(−3)=5)"><title>Déplace ce point sur la courbe</title></circle>
+              <circle id="moving-point" class="draggable-point" cx="45" cy="25" r="5" data-x="−3" data-y="5" tabindex="0" role="slider" aria-label="Point mobile sur la courbe" aria-valuemin="-3" aria-valuemax="3" aria-valuenow="-3" aria-valuetext="(−3  ;  f(−3)=5)"><title>Déplace ce point sur la courbe</title></circle>
             </g>
           </svg>
           <div id="graph-tooltip" class="graph-tooltip" role="tooltip" aria-live="polite"></div>
@@ -393,7 +393,7 @@
       const hideTooltip = () => tooltip.classList.remove("visible");
       wrap.querySelectorAll(".graph .point circle").forEach((point) => {
         const showTooltip = () => {
-          tooltip.textContent = "(" + point.dataset.x + "\u00a0\u00a0;f(" + point.dataset.x + ")=" + point.dataset.y + ")";
+          tooltip.textContent = "(" + point.dataset.x + "\u00a0\u00a0;\u00a0\u00a0f(" + point.dataset.x + ")=" + point.dataset.y + ")";
           tooltip.classList.add("visible");
           const wrapRect = wrap.getBoundingClientRect();
           const pointRect = point.getBoundingClientRect();
@@ -441,7 +441,7 @@
         movingPoint.dataset.x = xText;
         movingPoint.dataset.y = yText;
         movingPoint.setAttribute("aria-valuenow", String(x));
-        movingPoint.setAttribute("aria-valuetext", "(" + xText + ";f(" + xText + ")=" + yText + ")");
+        movingPoint.setAttribute("aria-valuetext", "(" + xText + ";  f(" + xText + ")=" + yText + ")");
         showMovingTooltip();
       };
       const showMovingTooltip = () => {
@@ -449,7 +449,7 @@
         const pointRect = movingPoint.getBoundingClientRect();
         const rawLeft = pointRect.left - wrapRect.left + wrap.scrollLeft + pointRect.width / 2;
         const halfWidth = tooltip.offsetWidth / 2;
-        tooltip.textContent = "(" + movingPoint.dataset.x + "\u00a0\u00a0;f(" + movingPoint.dataset.x + ")=" + movingPoint.dataset.y + ")";
+        tooltip.textContent = "(" + movingPoint.dataset.x + "\u00a0\u00a0;\u00a0\u00a0f(" + movingPoint.dataset.x + ")=" + movingPoint.dataset.y + ")";
         tooltip.classList.add("visible");
         tooltip.style.left = Math.max(halfWidth + 6, Math.min(wrap.clientWidth - halfWidth - 6, rawLeft)) + "px";
         tooltip.style.top = (pointRect.top - wrapRect.top + wrap.scrollTop) + "px";
