@@ -126,7 +126,7 @@
     }
     .graph { display: block; width: 100%; min-width: 420px; height: auto; }
     .graph text { fill: #334155; font: 12px system-ui, sans-serif; }
-    .graph text#function-expression, .graph text#function-calculation { fill: #0f172a; font-family: system-ui, sans-serif; font-size: 8px; font-weight: 700; }
+    .graph text#function-expression, .graph text#function-calculation { fill: #0f172a; font-family: system-ui, sans-serif; font-size: 8pt; font-weight: 700; }
     .graph .gridline { stroke: #e2e8f0; stroke-width: 1; }
     .graph .axis { stroke: #334155; stroke-width: 1.6; }
     .graph .curve { fill: none; stroke: #ea580c; stroke-width: 2; }
@@ -350,7 +350,7 @@
                 <text x="184" y="169">0</text><text x="221" y="169">1</text><text x="266" y="169">2</text><text x="311" y="169">3</text>
                 <text x="185" y="29">5</text><text x="185" y="79">3</text><text x="185" y="129">1</text>
                 <text x="185" y="204">−2</text><text x="185" y="254">−4</text>
-                <text x="326" y="143">x</text><text x="187" y="17">f(x)</text><text id="function-expression" x="190" y="42" text-anchor="start" font-size="8" font-weight="700">f(x)=x²−4</text><text id="function-calculation" x="190" y="56" text-anchor="start" font-size="8" font-weight="700">f(−3) = (−3)² − 4 = 9 − 4 = 5</text>
+                <text x="326" y="143">x</text><text x="187" y="17">f(x)</text><text id="function-expression" x="190" y="42" text-anchor="start" font-size="8pt" font-weight="700">f(x)=x²−4</text><text id="function-calculation" x="190" y="56" text-anchor="start" font-size="8pt" font-weight="700"><tspan id="function-calculation-line1" x="190">f(−3) = (−3)² − 4</tspan><tspan id="function-calculation-line2" x="190" dy="12">= 9 − 4 = 5</tspan></text>
               </g>
             </g>
             <g class="point">
@@ -438,7 +438,8 @@
         const yText = formatNumber(y);
         const squareText = formatNumber(x * x);
         const squaredX = x < 0 ? "(" + xText + ")²" : xText + "²";
-        document.getElementById("function-calculation").textContent = "f(" + xText + ") = " + squaredX + " − 4 = " + squareText + " − 4 = " + yText;
+        document.getElementById("function-calculation-line1").textContent = "f(" + xText + ") = " + squaredX + " − 4";
+        document.getElementById("function-calculation-line2").textContent = "= " + squareText + " − 4 = " + yText;
         movingPoint.setAttribute("cx", String(180 + 45 * x));
         movingPoint.setAttribute("cy", String(250 - 25 * x * x));
         drawCurveTo(x);
