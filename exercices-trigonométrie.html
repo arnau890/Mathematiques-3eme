@@ -1,262 +1,684 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Exercices de trigonométrie de 3e : côtés d’un triangle rectangle, cosinus, sinus, tangente et problèmes.">
-<title>Exercices — Trigonométrie</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
-<style>
-:root{--blue:#2563eb;--blue-dark:#1d4ed8;--ink:#0f172a;--muted:#475569;--page:#f8fafc;--line:#e2e8f0;--pale:#eff6ff;--orange:#ea580c}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}
-body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{padding:1rem 1.5rem;color:#fff;text-align:center;background:linear-gradient(135deg,#1e293b,#0f172a)}
-header h1{margin:0;font-size:1.6rem}header p{margin:.2rem 0 0;color:#cbd5e1}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1200px;margin:.7rem auto 0;padding:0 1.25rem}
-.back-link{color:var(--muted);font-size:.9rem;text-decoration:none}.back-link:hover{color:var(--blue-dark);text-decoration:underline}
-.tag,.course-nav a{display:inline-block;padding:.25rem .55rem;color:var(--blue-dark);background:var(--pale);border-radius:999px;text-decoration:none;font-size:.82rem}
-.layout{max-width:1200px;margin:.8rem auto 1.5rem;padding:0 1.25rem}
-.card{margin-bottom:1rem;padding:1rem 1.2rem;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px rgb(15 23 42 / 4%)}
-.card h2{margin:0 0 .7rem;padding-bottom:.35rem;color:var(--blue-dark);border-bottom:2px solid var(--pale);font-size:1.15rem}
-.course-nav{margin-bottom:1rem;padding:.8rem 1rem;background:#fff;border:1px solid var(--line);border-radius:12px}
-.course-nav strong{display:block;margin-bottom:.4rem;font-size:.9rem}
-.course-nav ul{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
-.exercise{margin:.8rem 0;padding:1rem;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:9px}
-.exercise h3{margin:0 0 .55rem;color:var(--blue-dark);font-size:1rem}
-.exercise p:first-of-type{margin-top:0}
-.exercise ul,.exercise ol{margin:.45rem 0;padding-left:1.5rem}
-.math-line{margin:.5rem 0;text-align:center}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
-.exercise-diagram{display:block;width:100%;height:auto;max-width:360px;margin:.6rem auto;color:var(--ink)}
-.exercise-diagram .shape{fill:#fff;stroke:#334155;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
-.exercise-diagram .guide{fill:none;stroke:#64748b;stroke-width:1.5;stroke-dasharray:5 4}
-.exercise-diagram .right{fill:none;stroke:#dc2626;stroke-width:2}
-.exercise-diagram .vertex{fill:#0f172a;font:700 15px system-ui,sans-serif}
-.exercise-diagram .label{fill:#334155;font:14px system-ui,sans-serif}
-.exercise-diagram .given{fill:#dc2626;font:700 15px system-ui,sans-serif}
-.exercise-diagram .angle{fill:#2563eb;font:700 14px system-ui,sans-serif}
-.exercise-diagram .equal{stroke:#334155;stroke-width:2}
-.exercise-diagram .route1{fill:none;stroke:#ea580c;stroke-width:3}
-.exercise-diagram .route2{fill:none;stroke:#2563eb;stroke-width:3}
-figcaption{color:var(--muted);font-size:.82rem;text-align:center}
-footer{padding:.8rem 1.25rem;color:#cbd5e1;background:#0f172a;text-align:center;font-size:.82rem}
-@media(max-width:700px){.pair{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column;gap:.25rem}.card{padding:.9rem}.exercise{padding:.8rem}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercices de Trigonométrie - 3ème</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #cbd5e1;
+      --accent: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      color: var(--primary);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button.btn {
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.btn.secondary {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    button.btn:hover {
+      opacity: 0.92;
+    }
+
+    h2.section-title {
+      margin: 32px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+
+    .exo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    .exo-header {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .exo-grid {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .exo-text {
+      flex: 1 1 360px;
+    }
+
+    .exo-media {
+      flex: 0 0 auto;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .exo-media img {
+      max-width: 320px;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+    }
+
+    ul.alpha-list {
+      list-style: none;
+      padding-left: 12px;
+      margin: 8px 0;
+    }
+
+    ul.alpha-list li {
+      margin: 4px 0;
+    }
+
+    ol, ul {
+      margin: 8px 0;
+      padding-left: 22px;
+    }
+
+    .hint-answer {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--primary-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+
+    .correction-section {
+      display: none;
+      margin-top: 36px;
+    }
+
+    .correction-section.visible {
+      display: block;
+    }
+
+    .cor-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+
+    .cor-card h3 {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .math-formula {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      overflow-x: auto;
+    }
+
+    @media print {
+      .toolbar, button.btn {
+        display: none !important;
+      }
+      .correction-section {
+        display: block !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .exo-card, .cor-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
 </head>
 <body>
-<header><h1>Exercices — Trigonométrie</h1><p>Mathématiques · 3<sup>e</sup></p></header>
-<div class="topbar"><a class="back-link" href="index.html">← Retour au sommaire</a><div><span class="tag">Triangle rectangle</span> <span class="tag">Cosinus</span> <span class="tag">Sinus</span> <span class="tag">Tangente</span></div></div>
-<div class="layout">
-<nav class="course-nav" aria-label="Dans cette page"><strong>Dans cette page</strong><ul>
-<li><a href="#reperer">Repérer les côtés</a></li><li><a href="#rapports">Relations trigonométriques</a></li><li><a href="#calculs">Calculs</a></li><li><a href="#problemes">Problèmes</a></li></ul></nav>
-<main>
-<section class="card" id="reperer"><h2>Identifier les côtés et les relations</h2>
+  <div class="container">
+    <header>
+      <h1>Exercices de Trigonométrie</h1>
+      <p>Fiche d'exercices — Images chargées depuis <code>images/trigonométrie/</code></p>
+      <div class="toolbar">
+        <button class="btn" id="toggleCorrectionBtn" type="button">Afficher / Masquer le corrigé</button>
+        <button class="btn secondary" id="printBtn" type="button">Imprimer</button>
+      </div>
+    </header>
 
-<article class="exercise"><h3>Exercice 1</h3>
-<p>Dans le triangle \(PLM\) rectangle en \(L\), quel segment est :</p>
-<ul><li>l’hypoténuse ?</li><li>le côté adjacent à l’angle \(\widehat{PML}\) ?</li><li>le côté opposé à l’angle \(\widehat{MPL}\) ?</li></ul>
-<figure><svg class="exercise-diagram" viewBox="0 0 250 190" role="img" aria-label="Triangle PLM rectangle en L">
-<path class="shape" d="M40 40 L205 40 L205 160 Z"/><path class="right" d="M190 40 L190 55 L205 55"/>
-<text class="vertex" x="25" y="38">P</text><text class="vertex" x="210" y="39">L</text><text class="vertex" x="208" y="178">M</text></svg><figcaption>Triangle \(PLM\)</figcaption></figure></article>
+    <h2 class="section-title">Partie 1 — Vocabulaire, rapports trigonométriques et calculatrice</h2>
 
-<article class="exercise"><h3>Exercice 2</h3>
-<p>Dans le triangle \(OUI\) rectangle en \(O\), donnez l’expression de :</p>
-<ul><li>\(\cos\widehat{OUI}\) ;</li><li>\(\sin\widehat{OUI}\) ;</li><li>\(\tan\widehat{OUI}\).</li></ul>
-<figure><svg class="exercise-diagram" viewBox="0 0 250 190" role="img" aria-label="Triangle OUI rectangle en O, angle étudié en U">
-<path class="shape" d="M40 150 L205 150 L205 35 Z"/><path class="right" d="M190 150 L190 135 L205 135"/>
-<path d="M205 72 Q190 76 189 90" fill="none" stroke="#16a34a" stroke-width="3"/>
-<text class="vertex" x="22" y="170">I</text><text class="vertex" x="210" y="168">O</text><text class="vertex" x="210" y="35">U</text></svg><figcaption>Triangle \(OUI\)</figcaption></figure></article>
+    <!-- Exercice 1 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 1</div>
+      <div class="exo-grid">
+        <div class="exo-text">
+          <p>Dans le triangle PLM rectangle en L, quel segment est :</p>
+          <ul class="alpha-list">
+            <li><strong>a.</strong> l'hypoténuse ?</li>
+            <li><strong>b.</strong> le côté adjacent à l'angle widehat{PML} ?</li>
+            <li><strong>c.</strong> le côté opposé à l'angle widehat{MPL} ?</li>
+          </ul>
+        </div>
+        <div class="exo-media">
+          <img src="images/trigonom%C3%A9trie/Triangle%201.png" alt="Triangle 1" />
+        </div>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 3</h3>
-<p>Que représente chacun des quotients suivants pour l’angle \(\widehat{OVL}\) du triangle rectangle \(VOL\) ?</p>
-<p class="math-line">\(\dfrac{VO}{VL}\qquad\dfrac{OL}{OV}\qquad\dfrac{OL}{VL}\)</p>
-<figure><svg class="exercise-diagram" viewBox="0 0 230 190" role="img" aria-label="Triangle VOL rectangle en O">
-<path class="shape" d="M65 35 L65 155 L200 155 Z"/><path class="right" d="M65 140 L80 140 L80 155"/>
-<path d="M65 65 Q83 68 82 84" fill="none" stroke="#16a34a" stroke-width="3"/>
-<text class="vertex" x="48" y="30">V</text><text class="vertex" x="45" y="174">O</text><text class="vertex" x="204" y="174">L</text></svg><figcaption>Triangle \(VOL\)</figcaption></figure></article>
+    <!-- Exercice 2 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 2</div>
+      <div class="exo-grid">
+        <div class="exo-text">
+          <p>Dans le triangle OUI rectangle en O, donnez l'expression de :</p>
+          <ul class="alpha-list">
+            <li><strong>a.</strong> cos(widehat{OUI})</li>
+            <li><strong>b.</strong> sin(widehat{OUI})</li>
+            <li><strong>c.</strong> tan(widehat{OUI})</li>
+          </ul>
+        </div>
+        <div class="exo-media">
+          <img src="images/trigonom%C3%A9trie/Triangle%202.png" alt="Triangle 2" />
+        </div>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 4</h3>
-<p>Recopiez et complétez les égalités. Le triangle \(DOR\) est rectangle en \(O\).</p>
-<p class="math-line">\(\sin\widehat{ODR}=\dfrac{\ldots}{\ldots}\qquad \cos\ldots=\dfrac{OD}{DR}\)</p>
-<p class="math-line">\(\ldots\widehat{RDO}=\dfrac{OD}{OR}\qquad \ldots\widehat{RDO}=\dfrac{\ldots}{OD}\)</p>
-<figure><svg class="exercise-diagram" viewBox="0 0 230 190" role="img" aria-label="Triangle DOR rectangle en O">
-<path class="shape" d="M155 30 L155 150 L45 150 Z"/><path class="right" d="M155 135 L140 135 L140 150"/>
-<text class="vertex" x="158" y="25">D</text><text class="vertex" x="160" y="170">O</text><text class="vertex" x="25" y="170">R</text></svg><figcaption>Triangle \(DOR\)</figcaption></figure></article>
+    <!-- Exercice 3 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 3</div>
+      <div class="exo-grid">
+        <div class="exo-text">
+          <p>Que représente chaque quotient pour l'angle widehat{OVL} du triangle rectangle VOL ci-contre ?</p>
+          <p><strong>VO / VL</strong> &nbsp;&nbsp; <strong>OL / OV</strong> &nbsp;&nbsp; <strong>OL / VL</strong></p>
+        </div>
+        <div class="exo-media">
+          <img src="images/trigonom%C3%A9trie/Triangle%203.png" alt="Triangle 3" />
+        </div>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 5</h3>
-<p>\(MNP\) est un triangle rectangle en \(N\). \(Q\) est le pied de la hauteur issue de \(N\).</p>
-<p>Écrivez les expressions de \(\cos\widehat{NPM}\), \(\sin\widehat{NPM}\) et \(\tan\widehat{NPM}\) :</p>
-<ul><li>dans le triangle rectangle \(MNP\) ;</li><li>dans le triangle rectangle \(NPQ\).</li></ul>
-<figure><svg class="exercise-diagram" viewBox="0 0 250 190" role="img" aria-label="Triangle MNP rectangle en N, avec Q pied de la hauteur issue de N sur PM">
-<path class="shape" d="M25 150 L205 150 L205 35 Z"/><path class="guide" d="M205 150 L155 65"/>
-<path class="right" d="M190 150 L190 135 L205 135"/><path class="right" d="M147 69 L160 77 L168 64"/>
-<text class="vertex" x="10" y="169">P</text><text class="vertex" x="210" y="169">N</text><text class="vertex" x="210" y="32">M</text><text class="vertex" x="150" y="62">Q</text></svg><figcaption>Triangle \(MNP\) et hauteur \([NQ]\)</figcaption></figure></article>
+    <!-- Exercice 4 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 4</div>
+      <div class="exo-grid">
+        <div class="exo-text">
+          <p>Recopiez et complétez : dans le triangle DOR rectangle en O on a :</p>
+          <p>sin(widehat{ODR}) = <strong>… / …</strong> &nbsp;&nbsp;&nbsp; cos(<strong>…</strong>) = <strong>OD / DR</strong></p>
+          <p><strong>…</strong>(widehat{RDO}) = <strong>OD / OR</strong> &nbsp;&nbsp;&nbsp; <strong>…</strong>(widehat{RDO}) = <strong>… / OD</strong></p>
+        </div>
+        <div class="exo-media">
+          <img src="images/trigonom%C3%A9trie/Triangle%205.png" alt="Triangle 5" />
+        </div>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 6</h3>
-<p>\(ABC\) est un triangle rectangle en \(B\).</p>
-<ul><li>Quel est l’angle dont le cosinus est égal à \(\dfrac{AB}{AC}\) ?</li><li>Quel est l’angle dont le sinus est égal à \(\dfrac{AB}{AC}\) ?</li><li>Quel est l’angle dont la tangente est égale à \(\dfrac{AB}{BC}\) ?</li></ul>
-<figure><svg class="exercise-diagram" viewBox="0 0 250 190" role="img" aria-label="Triangle ABC rectangle en B">
-<path class="shape" d="M55 35 L55 150 L210 150 Z"/><path class="right" d="M55 135 L70 135 L70 150"/>
-<text class="vertex" x="38" y="32">A</text><text class="vertex" x="35" y="169">B</text><text class="vertex" x="215" y="169">C</text></svg><figcaption>Triangle \(ABC\)</figcaption></figure></article>
-</section>
+    <!-- Exercice 5 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 5</div>
+      <div class="exo-grid">
+        <div class="exo-text">
+          <p>MNP est un triangle rectangle en N. Q est le pied de sa hauteur issue du sommet N.</p>
+          <p>Écrivez les expressions de cos(widehat{NPM}), sin(widehat{NPM}) et tan(widehat{NPM}) :</p>
+          <ul class="alpha-list">
+            <li><strong>a.</strong> dans le triangle rectangle MNP ;</li>
+            <li><strong>b.</strong> dans le triangle rectangle NPQ.</li>
+          </ul>
+        </div>
+        <div class="exo-media">
+          <img src="images/trigonom%C3%A9trie/Triangle%206.png" alt="Triangle 6" />
+        </div>
+      </div>
+    </article>
 
-<section class="card" id="rapports"><h2>Utiliser les relations trigonométriques</h2>
-<article class="exercise"><h3>Exercice 7</h3>
-<p>À l’aide de la calculatrice, déterminez la valeur exacte ou une valeur approchée au dixième près de :</p>
-<ul><li>\(\cos 10^\circ\), \(\cos 60^\circ\), \(\sin 72^\circ\) ;</li><li>\(\sin 60^\circ\), \(\tan 82^\circ\), \(\tan 45^\circ\).</li></ul></article>
+    <!-- Exercice 6 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 6</div>
+      <div class="exo-text">
+        <p>ABC est un triangle rectangle en B.</p>
+        <ul class="alpha-list">
+          <li><strong>a.</strong> Quel est l'angle dont le cosinus est égal à <strong>AB / AC</strong> ?</li>
+          <li><strong>b.</strong> Quel est l'angle dont le sinus est égal à <strong>AB / AC</strong> ?</li>
+          <li><strong>c.</strong> Quel est l'angle dont la tangente est égale à <strong>AB / BC</strong> ?</li>
+        </ul>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 8</h3>
-<p>Pour chacun des deux triangles ci-dessous :</p>
-<ol><li>indiquez la relation trigonométrique à utiliser pour calculer \(AB\) ;</li><li>calculez \(AB\).</li></ol>
-<div class="pair">
-<figure><svg class="exercise-diagram" viewBox="0 0 250 190" role="img" aria-label="Triangle ABC rectangle en A, avec un angle de 50 degrés en B et AC égal à 7,2 centimètres">
-<path class="shape" d="M120 30 L220 101 L35 149 Z"/><path class="right" d="M131 38 L123 50 L112 41"/>
-<path d="M190 111 A28 28 0 0 0 198 92" fill="none" stroke="#2563eb" stroke-width="2"/>
-<text class="vertex" x="118" y="25">A</text><text class="vertex" x="222" y="118">B</text><text class="vertex" x="18" y="167">C</text>
-<text class="angle" x="181" y="91">50°</text><text class="given" x="55" y="166">7,2 cm</text></svg><figcaption>Triangle \(ABC\), rectangle en \(A\)</figcaption></figure>
-<figure><svg class="exercise-diagram" viewBox="0 0 250 190" role="img" aria-label="Triangle ABC rectangle en B, avec un angle de 31 degrés en A et BC égal à 4,7 centimètres">
-<path class="shape" d="M35 55 L205 55 L205 157 Z"/><path class="right" d="M190 55 L190 70 L205 70"/>
-<path d="M70 55 A30 30 0 0 1 61 72" fill="none" stroke="#2563eb" stroke-width="2"/>
-<text class="vertex" x="20" y="52">A</text><text class="vertex" x="208" y="163">B</text><text class="vertex" x="208" y="50">C</text>
-<text class="angle" x="65" y="84">31°</text><text class="given" x="210" y="110">4,7 cm</text></svg><figcaption>Triangle \(ABC\), rectangle en \(B\)</figcaption></figure>
-</div></article>
-</section>
+    <!-- Exercice 7 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 7</div>
+      <div class="exo-text">
+        <p>À l'aide de la calculatrice, déterminez la valeur exacte ou une valeur approchée au dixième près des valeurs suivantes :</p>
+        <ul>
+          <li>cos(10°), cos(60°), sin(72°)</li>
+          <li>sin(60°), tan(82°), tan(45°)</li>
+        </ul>
+      </div>
+    </article>
 
-<section class="card" id="calculs"><h2>Calculer une longueur ou un angle</h2>
-<article class="exercise"><h3>Exercice 9</h3>
-<p>\(JLU\) est un triangle rectangle en \(U\), tel que \(LU=4{,}3\ \text{cm}\) et \(\widehat{UJL}=32^\circ\).</p>
-<ol><li>Tracez une figure à main levée.</li><li>Calculez la longueur \(JU\), en centimètres. Donnez une valeur approchée au millimètre près.</li></ol></article>
+    <h2 class="section-title">Partie 2 — Calcul de longueurs dans un triangle rectangle</h2>
 
-<article class="exercise"><h3>Exercice 10</h3>
-<p>\(ABC\) est un triangle rectangle en \(A\). Calculez :</p>
-<ol><li>\(AB\) lorsque \(BC=7\ \text{cm}\) et \(\sin\widehat{ABC}=0{,}4\) ;</li><li>\(AC\) lorsque \(AB=8\ \text{cm}\) et \(\tan\widehat{ABC}=0{,}5\) ;</li><li>\(BC\) lorsque \(AB=3{,}2\ \text{cm}\) et \(\cos\widehat{ABC}=0{,}4\).</li></ol></article>
+    <!-- Exercice 8 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 8</div>
+      <div class="exo-text">
+        <p>Pour chaque triangle ci-dessous :</p>
+        <ol>
+          <li>Indiquez quelle relation trigonométrique vous utiliserez pour calculer <em>AB</em>.</li>
+          <li>Calculez <em>AB</em>.</li>
+        </ol>
+        <div class="exo-media" style="margin-top: 12px;">
+          <img src="images/trigonom%C3%A9trie/Triangle%207.png" alt="Triangle 7" />
+        </div>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 11</h3>
-<p>\(EFG\) est un triangle rectangle en \(E\), tel que \(FG=8\ \text{km}\) et \(\widehat{EFG}=54^\circ\).</p>
-<p>Calculez la longueur \(EF\), en kilomètres. Donnez une valeur approchée au millième près.</p></article>
+    <!-- Exercice 9 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 9</div>
+      <div class="exo-text">
+        <p><em>JLU</em> est un triangle rectangle en <em>U</em> tel que <em>LU</em> = 4,3 cm et angle <em>UJL</em> = 32°.</p>
+        <ol>
+          <li>Tracez une figure à main levée.</li>
+          <li>Calculez la longueur <em>JU</em>, en cm. Donnez une valeur approchée au millimètre près.</li>
+        </ol>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 12</h3>
-<ol><li>Tracez à main levée un triangle \(MTV\) rectangle en \(M\), tel que \(MT=8\ \text{cm}\) et \(\widehat{TVM}=63^\circ\).</li><li>Expliquez pourquoi \(TV\approx8{,}98\ \text{cm}\).</li><li>Calculez une valeur approchée au centième près de la longueur \(MV\).</li></ol>
-<figure><svg class="exercise-diagram" viewBox="0 0 230 180" role="img" aria-label="Triangle MTV rectangle en M, MT égal à 8 centimètres, angle TVM égal à 63 degrés">
-<path class="shape" d="M90 140 L90 40 L45 140 Z"/><path class="right" d="M90 125 L75 125 L75 140"/>
-<text class="vertex" x="91" y="157">M</text><text class="vertex" x="91" y="35">T</text><text class="vertex" x="27" y="157">V</text>
-<text class="given" x="95" y="92">8 cm</text><text class="angle" x="48" y="126">63°</text></svg></figure></article>
+    <!-- Exercice 10 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 10</div>
+      <div class="exo-text">
+        <p><em>ABC</em> est un triangle rectangle en <em>A</em>. Calculez :</p>
+        <ol>
+          <li><em>AB</em> lorsque <em>BC</em> = 7 cm et sin(angle <em>ABC</em>) = 0,4.</li>
+          <li><em>AC</em> lorsque <em>AB</em> = 8 cm et tan(angle <em>ABC</em>) = 0,5.</li>
+          <li><em>BC</em> lorsque <em>AB</em> = 3,2 cm et cos(angle <em>ABC</em>) = 0,4.</li>
+        </ol>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 13 — Rampe de roller</h3>
-<p>Voici le profil d’une rampe de roller. Les longueurs des quatre côtés du plateau \(ABDC\) sont égales et \(AB=2\ \text{m}\).</p>
-<p>Les valeurs demandées sont à calculer au décimètre près.</p>
-<ol><li>Calculez les longueurs \(CE\) et \(DF\).</li><li>Quelle est la longueur totale \(EF\) de cette rampe ?</li></ol>
-<figure><svg class="exercise-diagram" viewBox="0 0 340 210" role="img" aria-label="Profil d’une rampe : plateau carré de côté 2 mètres, pentes de 26 degrés et 38 degrés">
-<path class="shape" d="M15 175 L105 85 L195 85 L285 175"/>
-<path class="shape" d="M105 85 L105 175 L195 175 L195 85"/>
-<path class="guide" d="M15 175 H285"/>
-<path class="right" d="M105 160 L120 160 L120 175"/><path class="right" d="M180 175 L180 160 L195 160"/>
-<path d="M42 175 A27 27 0 0 0 35 157" fill="none" stroke="#16a34a" stroke-width="2"/>
-<path d="M258 175 A27 27 0 0 1 264 158" fill="none" stroke="#2563eb" stroke-width="2"/>
-<path class="equal" d="M145 79 v12 M99 128 h12 M189 128 h12 M145 169 v12"/>
-<text class="vertex" x="5" y="195">E</text><text class="vertex" x="100" y="78">A</text><text class="vertex" x="198" y="78">B</text>
-<text class="vertex" x="99" y="195">C</text><text class="vertex" x="193" y="195">D</text><text class="vertex" x="288" y="195">F</text>
-<text class="given" x="139" y="73">2 m</text><text class="angle" x="40" y="160">26°</text><text class="angle" x="250" y="160">38°</text></svg></figure></article>
-</section>
+    <!-- Exercice 11 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 11</div>
+      <div class="exo-text">
+        <p><em>EFG</em> est un triangle rectangle en <em>E</em> tel que <em>FG</em> = 8 km et angle <em>EFG</em> = 54°.</p>
+        <p>Calculez la longueur <em>EF</em>, en km. Donnez une valeur approchée au millième près.</p>
+      </div>
+    </article>
 
-<section class="card" id="problemes"><h2>Résoudre des problèmes</h2>
-<article class="exercise"><h3>Exercice 14 — Géomètre</h3>
-<p>Un géomètre, positionné en \(A\), souhaite calculer l’altitude du sommet \(S\) d’une colline. Il mesure \(AS=2\,350\ \text{m}\) et \(\widehat{SAH}=5^\circ\). Le triangle \(AHS\) est rectangle en \(H\). La figure n’est pas à l’échelle.</p>
-<ol><li>Calculez la hauteur \(HS\), en mètres. Donnez une valeur approchée au centième près.</li><li>Le GPS du géomètre indique qu’il se trouve à une altitude de \(625\ \text{m}\). Calculez alors une valeur approchée de l’altitude du sommet \(S\).</li></ol>
-<figure><svg class="exercise-diagram" viewBox="0 0 340 190" role="img" aria-label="Triangle AHS rectangle en H, AS égal à 2350 mètres et angle SAH égal à 5 degrés">
-<path class="shape" d="M35 145 H280 L280 55 Z"/><path class="guide" d="M35 145 L280 55"/>
-<path class="right" d="M262 145 L262 127 L280 127"/>
-<path d="M75 145 A38 38 0 0 0 73 136" fill="none" stroke="#2563eb" stroke-width="2"/>
-<text class="vertex" x="22" y="164">A</text><text class="vertex" x="283" y="164">H</text><text class="vertex" x="282" y="52">S</text>
-<text class="given" x="140" y="91">2 350 m</text><text class="angle" x="76" y="136">5°</text></svg></figure></article>
+    <!-- Exercice 12 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 12</div>
+      <div class="exo-text">
+        <ul class="alpha-list">
+          <li><strong>a.</strong> Tracez à la main levée un triangle <em>MTV</em> rectangle en <em>M</em> tel que <em>MT</em> = 8 cm et angle <em>TVM</em> = 63°.</li>
+          <li><strong>b.</strong> Expliquez pourquoi <em>TV</em> ≈ 8,98 cm.</li>
+          <li><strong>c.</strong> Calculez une valeur approchée au centième près de la longueur <em>MV</em>.</li>
+        </ul>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 15 — Nageur et requin</h3>
-<p>Depuis un point \(B\) d’une plage en Australie, on repère un nageur \(N\) et un grand requin blanc \(R\). Les points \(A\), \(N\) et \(R\) sont alignés, \(AB=100\ \text{m}\), \(\widehat{ABN}=35^\circ\) et \(\widehat{NBR}=20^\circ\).</p>
-<ol><li>Calculez la distance \(NA\), en mètres.</li><li>Calculez la distance \(RA\), en mètres.</li><li>Quelle distance sépare le requin du surfeur ?</li></ol>
-<figure><svg class="exercise-diagram" viewBox="0 0 300 300" role="img" aria-label="A, N et R alignés perpendiculairement à AB ; AB mesure 100 mètres ; angles ABS et SBR mesurent 35 et 20 degrés">
-<path class="shape" d="M45 35 V260 M45 35 H250 M250 35 L45 155 M250 35 L45 260"/>
-<path class="guide" d="M45 155 H250"/>
-<path class="right" d="M45 50 H60 V35"/>
-<text class="vertex" x="27" y="32">A</text><text class="vertex" x="255" y="38">B</text><text class="vertex" x="25" y="160">N</text><text class="vertex" x="25" y="278">R</text>
-<text class="given" x="125" y="28">100 m</text><text class="angle" x="205" y="53">35°</text><text class="angle" x="200" y="94">20°</text></svg></figure></article>
+    <!-- Exercice 13 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 13 — Rampe de roller</div>
+      <div class="exo-text">
+        <p>Voici le profil d'une rampe de roller.</p>
+        <div class="exo-media" style="margin: 12px 0;">
+          <img src="images/trigonom%C3%A9trie/Figure%202.png" alt="Figure 2 - Rampe de roller" />
+        </div>
+        <p>Les valeurs demandées ci-dessous sont à calculer au dm près.</p>
+        <ol>
+          <li>Calculez les longueurs <em>CE</em> et <em>DF</em>.</li>
+          <li>Quelle est la longueur totale <em>EF</em> de cette rampe ?</li>
+        </ol>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 16 — Voiliers</h3>
-<p>Lorsqu’un voilier est face au vent, il ne peut pas avancer. Pour atteindre une destination située face au vent, il doit progresser en faisant des zigzags.</p>
-<p>Comparez les trajectoires des deux voiliers en calculant la distance parcourue par chacun. Donnez des valeurs approchées au dixième de kilomètre près.</p>
-<div class="pair">
-<figure><svg class="exercise-diagram" viewBox="0 0 270 230" role="img" aria-label="Trajectoire du voilier 1, de C à B puis A ; angle droit en B ; AB vaut 4,8 kilomètres et AC vaut 5,6 kilomètres">
-<path class="route1" d="M185 185 H90 V30"/><path class="guide" d="M185 185 L90 30"/>
-<path class="right" d="M90 48 H108 V30"/>
-<text class="vertex" x="78" y="27">A</text><text class="vertex" x="72" y="204">B</text><text class="vertex" x="190" y="204">C</text>
-<text class="given" x="96" y="108">4,8 km</text><text class="angle" x="139" y="96">5,6 km</text><text class="label" x="162" y="221">Voilier 1 : C → B → A</text></svg></figure>
-<figure><svg class="exercise-diagram" viewBox="0 0 270 230" role="img" aria-label="Trajectoire du voilier 2, de C à D puis A ; angle droit en D et angle ACD égal à 24 degrés ; AC vaut 5,6 kilomètres">
-<path class="route2" d="M205 185 L166 14 L90 30"/><path class="guide" d="M205 185 L90 30"/>
-<path class="right" d="M154 16 L157 28 L169 26"/>
-<text class="vertex" x="78" y="27">A</text><text class="vertex" x="161" y="12">D</text><text class="vertex" x="210" y="204">C</text>
-<text class="angle" x="181" y="166">24°</text><text class="given" x="139" y="112">5,6 km</text><text class="label" x="127" y="221">Voilier 2 : C → D → A</text></svg></figure>
-</div>
-<p class="note">Les schémas sont illustratifs et ne sont pas à l’échelle.</p></article>
+    <h2 class="section-title">Partie 3 — Problèmes et configurations complexes</h2>
 
-<article class="exercise"><h3>Exercice 17 — Écluses</h3>
-<p>Certaines écluses possèdent des portes dites <em>busquées</em>, formant un angle pointé vers l’amont pour résister à la pression de l’eau. Elles sont représentées par les segments \([PA]\) et \([PB]\). Les deux portes ont la même longueur, \(AB=5{,}8\ \text{m}\), et \(\widehat{PAB}=55^\circ\).</p>
-<p>Utilisez ces données pour calculer la longueur de chacune des portes. Donnez une valeur approchée au centième près.</p>
-<figure><svg class="exercise-diagram" viewBox="0 0 300 220" role="img" aria-label="Triangle isocèle APB représentant deux portes de même longueur, base AB de 5,8 mètres et angle PAB de 55 degrés">
-<path class="shape" d="M35 180 L150 20 L265 180 Z"/>
-<path class="equal" d="M88 103 l12 8 M200 111 l12 -8"/>
-<path d="M76 180 A42 42 0 0 0 59 146" fill="none" stroke="#16a34a" stroke-width="2"/>
-<text class="vertex" x="20" y="198">A</text><text class="vertex" x="267" y="198">B</text><text class="vertex" x="148" y="18">P</text>
-<text class="given" x="128" y="202">5,8 m</text><text class="angle" x="70" y="160">55°</text></svg></figure></article>
+    <!-- Exercice 14 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 14 — Géomètre</div>
+      <div class="exo-text">
+        <p>Un géomètre, positionné en <em>A</em>, souhaite calculer l'altitude du sommet <em>S</em> d'une colline. Il effectue les mesures suivantes :</p>
+        <div class="exo-media" style="margin: 12px 0;">
+          <img src="images/trigonom%C3%A9trie/Figure%203.png" alt="Figure 3 - Géomètre" />
+        </div>
+        <ol>
+          <li>Calculez la hauteur <em>HS</em>, en m, de la colline. Donnez une valeur approchée au centième près.</li>
+          <li>Le GPS du géomètre lui indique qu'il se trouve à une altitude de 625 m. Calculez alors une valeur approchée de l'altitude, en m, de la colline.</li>
+        </ol>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 18 — Parallélogramme GNOU</h3>
-<p>\(GNOU\) est un parallélogramme tel que \(GU=3\ \text{cm}\), \(GN=5\ \text{cm}\) et \(\widehat{NGU}=32^\circ\).</p>
-<p>Calculez l’aire de ce parallélogramme, en centimètres carrés. Donnez une valeur approchée à l’unité près.</p>
-<figure><svg class="exercise-diagram" viewBox="0 0 300 210" role="img" aria-label="Parallélogramme GNOU avec GU égal à 3 centimètres, GN égal à 5 centimètres et angle NGU égal à 32 degrés">
-<path class="shape" d="M45 170 L165 95 L250 95 L130 170 Z"/>
-<text class="vertex" x="30" y="188">G</text><text class="vertex" x="163" y="91">N</text><text class="vertex" x="255" y="91">O</text><text class="vertex" x="130" y="190">U</text>
-<text class="given" x="82" y="193">3 cm</text><text class="given" x="76" y="119">5 cm</text><text class="angle" x="78" y="159">32°</text></svg></figure></article>
+    <!-- Exercice 15 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 15 — Nageur et requin</div>
+      <div class="exo-grid">
+        <div class="exo-text">
+          <p>Voici des relevés effectués depuis un point <em>B</em> d'une plage en Australie pour repérer un nageur <em>N</em> et un grand requin blanc <em>R</em>. Les valeurs demandées ci-dessous sont à calculer au dixième près :</p>
+          <ol>
+            <li>Calculez la distance <em>NA</em>, en m.</li>
+            <li>Calculez la distance <em>RA</em>, en m.</li>
+            <li>Quelle est la distance qui sépare le requin du nageur ?</li>
+          </ol>
+        </div>
+        <div class="exo-media">
+          <img src="images/trigonom%C3%A9trie/Nageur%20et%20requin.png" alt="Nageur et requin" />
+        </div>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 19 — Obélisque</h3>
-<p>Pour mesurer la hauteur \(h\), en mètres, d’un obélisque, on a relevé \(\widehat{SAH}=58{,}5^\circ\), \(\widehat{SBH}=35{,}1^\circ\) et \(AB=18{,}7\ \text{m}\).</p>
-<p>Utilisez ces informations pour calculer la hauteur de l’obélisque. Donnez une valeur approchée à l’unité près.</p>
-<figure><svg class="exercise-diagram" viewBox="0 0 320 240" role="img" aria-label="Obélisque vertical SH observé depuis B et A ; AB vaut 18,7 mètres ; angles SAH et SBH indiqués">
-<path class="shape" d="M35 205 H275 M275 205 V25 M35 205 L275 25 M135 205 L275 25"/>
-<path class="right" d="M257 205 V187 H275"/>
-<text class="vertex" x="24" y="226">B</text><text class="vertex" x="128" y="226">A</text><text class="vertex" x="276" y="222">H</text><text class="vertex" x="278" y="22">S</text>
-<text class="given" x="65" y="222">18,7 m</text><text class="angle" x="154" y="194">58,5°</text><text class="angle" x="54" y="193">35,1°</text><text class="given" x="282" y="115">h</text></svg></figure></article>
+    <!-- Exercice 16 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 16 — Voilier</div>
+      <div class="exo-grid">
+        <div class="exo-text">
+          <p>Lorsqu'un voilier est face au vent, il ne peut pas avancer.</p>
+          <p>Si la destination choisie nécessite de prendre une direction face au vent, le voilier devra progresser en faisant des zigzags.</p>
+          <p>Comparer les trajectoires de ces deux voiliers en calculant la distance, en kilomètres et arrondie au dixième que chacun a parcourue.</p>
+        </div>
+        <div class="exo-media">
+          <svg width="260" height="330" viewBox="0 0 260 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma des trajectoires des voiliers">
+            <rect x="0" y="0" width="260" height="330" fill="#ffffff" stroke="#e2e8f0" rx="6" />
+            <!-- Vent -->
+            <text x="12" y="24" font-size="12" font-weight="bold" fill="#1e293b">Sens du vent</text>
+            <line x1="36" y1="30" x2="36" y2="62" stroke="#1e293b" stroke-width="2" />
+            <polygon points="36,66 31,56 41,56" fill="#1e293b" />
+            <!-- Ligne verticale C -> A -->
+            <line x1="115" y1="280" x2="115" y2="55" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4" />
+            <!-- Quadrilatère C - B - A - D -->
+            <polygon points="115,280 220,210 115,55 30,95" fill="none" stroke="#1d4ed8" stroke-width="2" />
+            <!-- Points -->
+            <circle cx="115" cy="55" r="3" fill="#0f172a" />
+            <text x="123" y="55" font-size="12" font-weight="bold">A</text>
+            <circle cx="115" cy="280" r="3" fill="#0f172a" />
+            <text x="123" y="286" font-size="12" font-weight="bold">C</text>
+            <circle cx="220" cy="210" r="3" fill="#0f172a" />
+            <text x="228" y="213" font-size="12" font-weight="bold">B</text>
+            <circle cx="30" cy="95" r="3" fill="#0f172a" />
+            <text x="16" y="92" font-size="12" font-weight="bold">D</text>
+            <!-- Labels -->
+            <text x="115" y="302" text-anchor="middle" font-size="12" font-weight="bold">Départ</text>
+            <text x="135" y="36" text-anchor="middle" font-size="12" font-weight="bold">Arrivée</text>
+            <text x="178" y="128" font-size="12" fill="#0f172a">4,8 km</text>
+            <text x="122" y="175" font-size="12" fill="#0f172a">5,6 km</text>
+            <text x="86" y="255" font-size="12" fill="#0f172a">24°</text>
+            <text x="172" y="256" font-size="12" fill="#1d4ed8">voilier 1</text>
+            <text x="22" y="192" font-size="12" fill="#0f766e">voilier 2</text>
+          </svg>
+        </div>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 20 — Téléphérique</h3>
-<p>Une ville s’étend sur une plaine et sur le haut d’une falaise. Un téléphérique y a été construit en 1962. Son câble mesurait \(425\ \text{m}\) et, une fois tendu, formait un angle de \(45^\circ\) avec l’horizontale.</p>
-<p>Pour des raisons de sécurité, la station située sur la falaise doit être reculée de \(60\ \text{m}\). Quelle sera la nouvelle longueur du câble reliant les deux stations ? Arrondissez au mètre près.</p>
-<figure><svg class="exercise-diagram" viewBox="0 0 340 190" role="img" aria-label="Câble initial de 425 mètres à 45 degrés ; la station sur la falaise est reculée de 60 mètres">
-<path class="guide" d="M25 155 H315"/><path class="shape" d="M45 155 L185 15 L213 15"/>
-<path class="guide" d="M185 15 V155 M213 15 V155"/>
-<path d="M81 155 A36 36 0 0 0 70 129" fill="none" stroke="#2563eb" stroke-width="2"/>
-<text class="vertex" x="30" y="174">A</text><text class="vertex" x="179" y="14">B</text><text class="vertex" x="215" y="14">J</text>
-<text class="given" x="104" y="77">425 m</text><text class="angle" x="82" y="143">45°</text><text class="given" x="187" y="36">60 m</text></svg></figure></article>
+    <!-- Exercice 17 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 17 — Écluses</div>
+      <div class="exo-text">
+        <p>Certaines écluses ont des portes dites <em>busquées</em> qui forment un angle pointé vers l'amont de manière à résister à la pression de l'eau. Elles sont représentées par les segments [<em>PA</em>] et [<em>PB</em>] ci-contre.</p>
+        <div class="exo-media" style="margin: 12px 0;">
+          <svg width="420" height="260" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma des portes busquées d'une écluse">
+            <rect x="0" y="0" width="420" height="260" fill="#ffffff" stroke="#e2e8f0" rx="6" />
+            <!-- Bajoyers (murs gris) -->
+            <rect x="20" y="15" width="32" height="230" fill="#cbd5e1" stroke="#64748b" />
+            <rect x="220" y="15" width="32" height="230" fill="#cbd5e1" stroke="#64748b" />
+            <!-- Ligne de référence AB -->
+            <line x1="52" y1="130" x2="220" y2="130" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+            <!-- Portes busquées PA et PB -->
+            <polyline points="52,130 136,80 220,130" fill="none" stroke="#0f172a" stroke-width="4" />
+            <!-- Hauteur issue de P -->
+            <line x1="136" y1="80" x2="136" y2="130" stroke="#475569" stroke-width="1.2" />
+            <!-- Sens du courant -->
+            <text x="136" y="24" text-anchor="middle" font-size="12" font-weight="bold">Amont</text>
+            <text x="136" y="40" text-anchor="middle" font-size="11">Sens du courant</text>
+            <line x1="136" y1="46" x2="136" y2="70" stroke="#0f172a" stroke-width="2" />
+            <polygon points="136,74 131,65 141,65" fill="#0f172a" />
+            <text x="136" y="256" text-anchor="middle" font-size="12" font-weight="bold">Aval</text>
+            <!-- Sommets -->
+            <text x="40" y="134" font-size="12" font-weight="bold">A</text>
+            <text x="226" y="134" font-size="12" font-weight="bold">B</text>
+            <text x="136" y="72" text-anchor="middle" font-size="12" font-weight="bold">P</text>
+            <!-- Cote 5,8 m -->
+            <line x1="52" y1="148" x2="220" y2="148" stroke="#1d4ed8" stroke-width="1.2" />
+            <text x="136" y="164" text-anchor="middle" font-size="12" fill="#1d4ed8">5,8 m</text>
+            <!-- Angle 55° -->
+            <text x="76" y="114" font-size="12" fill="#0f766e">55°</text>
+            <!-- Annotation portes busquées -->
+            <text x="275" y="95" font-size="12" font-weight="bold">Portes « busquées »</text>
+            <text x="275" y="112" font-size="12">de même longueur</text>
+            <line x1="270" y1="102" x2="176" y2="104" stroke="#475569" stroke-width="1.2" />
+          </svg>
+        </div>
+        <p>Calculer la longueur, en m, de ces portes. Donnez une valeur approchée au centimètre près.</p>
+      </div>
+    </article>
 
-<article class="exercise"><h3>Exercice 21 — Étude de plusieurs triangles</h3>
-<p>On sait que :</p>
-<ul><li>les points \(A\), \(B\), \(E\) et \(M\) sont alignés ;</li><li>les points \(A\), \(C\) et \(D\) sont alignés ;</li><li>\(ADE\) est un triangle rectangle en \(E\) ;</li><li>\(ABC\) est un triangle rectangle en \(B\) ;</li><li>\(AD=70\ \text{m}\), \(BC=30\ \text{m}\), \(AC=50\ \text{m}\) et \(\widehat{DME}=60^\circ\).</li></ul>
-<ol><li>Calculez la longueur \(AB\).</li><li>Montrez que les droites \((DE)\) et \((BC)\) sont parallèles.</li><li>Montrez que \(DE=42\ \text{m}\).</li><li>Montrez que \(EM\approx24{,}2\ \text{m}\).</li><li>Déduisez-en l’aire du triangle \(AMD\).</li></ol>
-<figure><svg class="exercise-diagram" viewBox="0 0 290 225" role="img" aria-label="Configuration de triangles ABC et ADE conforme aux alignements, angles droits et longueurs donnés">
-<path class="shape" d="M90 25 L90 105 L150 105 L174 137 Z"/>
-<path class="shape" d="M90 25 L90 137 L174 137 Z"/>
-<path class="guide" d="M90 137 V186"/>
-<path class="right" d="M90 90 H105 V105 M90 122 H105 V137"/>
-<path d="M90 166 A28 28 0 0 1 114 151" fill="none" stroke="#2563eb" stroke-width="2"/>
-<text class="vertex" x="76" y="22">A</text><text class="vertex" x="75" y="109">B</text><text class="vertex" x="151" y="101">C</text><text class="vertex" x="176" y="141">D</text><text class="vertex" x="76" y="143">E</text><text class="vertex" x="76" y="204">M</text>
-<text class="given" x="102" y="98">30 m</text><text class="label" x="112" y="53">AD = 70 m</text><text class="label" x="119" y="123">AC = 50 m</text><text class="angle" x="103" y="167">60°</text></svg><figcaption>Schéma illustratif, non à l’échelle.</figcaption></figure>
-</article>
-</section>
-</main>
-</div>
-<footer>Mathématiques · 3<sup>e</sup> · Trigonométrie</footer>
-<script>
-document.addEventListener("DOMContentLoaded",function(){
- if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false});}
-});
-</script>
+    <!-- Exercice 18 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 18 — * GNOU Parallélogramme</div>
+      <div class="exo-text">
+        <p><em>GNOU</em> est un parallélogramme tel que <em>GU</em> = 3 cm, <em>GN</em> = 5 cm et angle <em>NGU</em> = 32°.</p>
+        <p>Calculez l'aire, en cm², de ce parallélogramme. Donnez une valeur approchée à l'unité près.</p>
+        <div class="hint-answer"><em>Réponse : L'aire de GNOU est 8 cm².</em></div>
+      </div>
+    </article>
+
+    <!-- Exercice 19 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 19 — * Obélisque</div>
+      <div class="exo-grid">
+        <div class="exo-text">
+          <p>Pour mesurer la hauteur <em>h</em>, en m, d'un obélisque, on a effectué les relevés suivants : angle <em>SAH</em> = 58,5°, angle <em>SBH</em> = 35,1°, <em>AB</em> = 18,7 m.</p>
+          <p>Utilisez ces informations pour calculer la hauteur de cet obélisque. Donnez une valeur approchée à l'unité près.</p>
+          <div class="hint-answer"><em>Réponse : h ≈ 23 m.</em></div>
+        </div>
+        <div class="exo-media">
+          <img src="images/trigonom%C3%A9trie/Figure%209.png" alt="Figure 9 - Obélisque" />
+        </div>
+      </div>
+    </article>
+
+    <!-- Exercice 20 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 20 — * Téléphérique</div>
+      <div class="exo-grid">
+        <div class="exo-text">
+          <p>Une ville s'étend sur la plaine et sur le haut de la falaise qui la surplombe.</p>
+          <p>Pour faciliter les déplacements dans la ville, un téléphérique a été construit en 1962. Le câble utilisé mesurait 425 m et, une fois tendu, il formait avec le niveau formé par le sol un angle de 45°.</p>
+          <p>Pour des raisons de sécurité, la station du téléphérique située sur la falaise doit être reculée de 60 m. Quelle sera la nouvelle longueur, arrondie au mètre près, du câble reliant les deux stations ?</p>
+          <div class="hint-answer"><em>Réponse : ≈ 469,3 m (soit 469 m arrondi au mètre près).</em></div>
+        </div>
+        <div class="exo-media">
+          <img src="images/trigonom%C3%A9trie/T%C3%A9l%C3%A9ph%C3%A9rique.png" alt="Téléphérique" />
+        </div>
+      </div>
+    </article>
+
+    <!-- Exercice 21 -->
+    <article class="exo-card">
+      <div class="exo-header">Exercice 21</div>
+      <div class="exo-grid">
+        <div class="exo-text">
+          <p>On a les données suivantes :</p>
+          <ul>
+            <li>Les points <em>A</em>, <em>B</em>, <em>E</em> et <em>M</em> sont alignés</li>
+            <li>Les points <em>A</em>, <em>C</em> et <em>D</em> sont alignés</li>
+            <li><em>ADE</em> est un triangle rectangle en <em>E</em></li>
+            <li><em>ABC</em> est un triangle rectangle en <em>B</em></li>
+            <li><em>AD</em> = 70 m</li>
+            <li><em>BC</em> = 30 m</li>
+            <li><em>AC</em> = 50 m</li>
+            <li>angle <em>DME</em> = 60°</li>
+          </ul>
+          <ol>
+            <li>Calculer la longueur <em>AB</em>.</li>
+            <li>Montrer que les droites (<em>DE</em>) et (<em>BC</em>) sont parallèles.</li>
+            <li>Montrer que la longueur <em>DE</em> est égale à 42 m.</li>
+            <li>Montrer que la longueur <em>EM</em> est environ égale à 24,2 m.</li>
+            <li>En déduire l'aire du triangle <em>AMD</em>.</li>
+          </ol>
+        </div>
+        <div class="exo-media">
+          <img src="images/trigonom%C3%A9trie/Figure%2012.png" alt="Figure 12" />
+        </div>
+      </div>
+    </article>
+
+    <!-- Section Corrigé -->
+    <section class="correction-section" id="correctionSection">
+      <h2 class="section-title">Correction</h2>
+
+      <div class="cor-card">
+        <h3>Géomètre</h3>
+        <ol>
+          <li>
+            Calculez la hauteur <em>HS</em>, en m, de la colline. Donnez une valeur approchée au centième près.
+            <div class="math-formula">HS = 100 × tan(20°) ≈ 36,40 m</div>
+          </li>
+          <li>
+            Le GPS du géomètre lui indique qu'il se trouve à une altitude de 625 m. Calculez alors une valeur approchée de l'altitude, en m, de la colline.
+            <div class="math-formula">Altitude de S = 625 + 36,40 = 661,40 m</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="cor-card">
+        <h3>Gnou</h3>
+        <p><em>GNOU</em> est un parallélogramme tel que <em>GU</em> = 3 cm, <em>GN</em> = 5 cm et angle <em>NGU</em> = 32°.</p>
+        <ul>
+          <li>
+            Pour calculer l'aire du parallélogramme GNOU, nous utilisons la formule de l'aire d'un parallélogramme :
+            <div class="math-formula">Aire = base × hauteur</div>
+            Ici, la base est <em>GU</em> = 3 cm et la hauteur est <em>GN</em> × sin(angle <em>NGU</em>).
+            <div class="math-formula">Aire = GU × GN × sin(32°) = 3 × 5 × sin(32°) ≈ 8 cm²</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cor-card">
+        <h3>Obélisque</h3>
+        <p>Pour mesurer la hauteur <em>h</em>, en m, d'un obélisque, on a effectué les relevés suivants : angle <em>SAH</em> = 58,5°, angle <em>SBH</em> = 35,1°, <em>AB</em> = 18,7 m.</p>
+        <ul>
+          <li>
+            <div class="math-formula">tan(angle SAH) = h / AH  ⇒  AH = h / tan(58,5°)</div>
+            <div class="math-formula">tan(angle SBH) = h / BH  ⇒  BH = h / tan(35,1°)</div>
+            <div class="math-formula">AB = AH − BH  ⇒  18,7 = h / tan(58,5°) − h / tan(35,1°)</div>
+            <div class="math-formula">h = 18,7 / (1 / tan(58,5°) − 1 / tan(35,1°)) ≈ 23 m</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cor-card">
+        <h3>Téléphérique</h3>
+        <div class="exo-media" style="margin: 10px 0 14px;">
+          <img src="images/trigonom%C3%A9trie/T%C3%A9l%C3%A9ph%C3%A9rique%202.png" alt="Téléphérique 2" />
+        </div>
+        <ul>
+          <li>
+            Dans le triangle <em>ABI</em> rectangle en <em>I</em> :
+            <div class="math-formula">cos(45°) = AI / 425  ⇒  AI = 425 × cos(45°) ≈ 300,5203  ⇒  AI ≈ 300,5 m</div>
+            <div class="math-formula">AJ = AI + IJ = 300,5 + 60 = 360,5 m</div>
+          </li>
+          <li>
+            La somme des angles d'un triangle vaut 180°, donc le triangle est isocèle et <em>JC</em> ≈ 300,5 m.
+          </li>
+          <li>
+            D'après le théorème de Pythagore dans le triangle rectangle :
+            <div class="math-formula">AC² ≈ 360,5² + 300,5² = 129 960,25 + 90 300,25 = 220 260,25  ⇒  AC ≈ 469,3 m</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("toggleCorrectionBtn");
+    const correctionSection = document.getElementById("correctionSection");
+    const printBtn = document.getElementById("printBtn");
+
+    toggleBtn.addEventListener("click", () => {
+      correctionSection.classList.toggle("visible");
+    });
+
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+  </script>
 </body>
 </html>
